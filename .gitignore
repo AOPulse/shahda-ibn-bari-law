@@ -1,0 +1,15 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# Raw working reference docs & duplicate uncropped photo dumps
+references/
+assets/gallery/
+assets/WhatsApp_Image_*
+assets/bscmtower.jpg
+assets/s1_1709112922.jpg
