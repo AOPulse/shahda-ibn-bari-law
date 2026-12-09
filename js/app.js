@@ -631,17 +631,21 @@
    * 7. Hero Shahda Photo Rotator, Closing Taglines Rotator, Practice Modal
    * ------------------------------------------------------------------ */
   function initHeroRotator() {
-    var box = document.getElementById('shahdaRotator');
-    if (!box) return;
-    var imgs = box.querySelectorAll('img');
-    if (imgs.length < 2) return;
-    var idx = 0;
-    setInterval(function () {
-      if (document.documentElement.classList.contains('a11y-motion')) return;
-      imgs[idx].classList.remove('active');
-      idx = (idx + 1) % imgs.length;
-      imgs[idx].classList.add('active');
-    }, 4200);
+    var boxes = document.querySelectorAll('[data-rotator]');
+    for (var b = 0; b < boxes.length; b++) {
+      (function (box) {
+        var imgs = box.querySelectorAll('img');
+        if (imgs.length < 2) return;
+        var idx = 0;
+        var ms = parseInt(box.getAttribute('data-rotator'), 10) || 4000;
+        setInterval(function () {
+          if (document.documentElement.classList.contains('a11y-motion')) return;
+          imgs[idx].classList.remove('active');
+          idx = (idx + 1) % imgs.length;
+          imgs[idx].classList.add('active');
+        }, ms);
+      })(boxes[b]);
+    }
   }
 
   function initClosingRotator() {
