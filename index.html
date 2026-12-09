@@ -23,7 +23,7 @@
 </div></div>
 <header class="site-head" id="siteHead"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/logo-crop.png" alt="Shahda Ibn Bari, Law Office &amp; Notary" width="110" height="60"></a>
-<nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html" aria-current="page" data-i18n="nav.home">דף הבית</a></li><li><a href="about.html" data-i18n="nav.about">אודות המשרד</a></li><li><a href="team.html" data-i18n="nav.team">הצוות המקצועי</a></li><li><a href="practice.html" data-i18n="nav.practice">תחומי עיסוק</a></li><li><a href="articles.html" data-i18n="nav.articles">מאמרים ופרסומים</a></li><li><a href="contact.html" data-i18n="nav.contact">יצירת קשר</a></li><li><a href="accessibility.html" data-i18n="nav.a11y">נגישות</a></li></ul></nav>
+<nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html" aria-current="page" data-i18n="nav.home">דף הבית</a></li><li><a href="about.html" data-i18n="nav.about">אודות המשרד</a></li><li><a href="team.html" data-i18n="nav.team">הצוות המקצועי</a></li><li><a href="practice.html" data-i18n="nav.practice">תחומי עיסוק</a></li><li><a href="articles.html" data-i18n="nav.articles">ההצלחות שלנו</a></li><li><a href="contact.html" data-i18n="nav.contact">יצירת קשר</a></li><li><a href="accessibility.html" data-i18n="nav.a11y">נגישות</a></li></ul></nav>
 <button type="button" class="btn btn-wine nav-cta" data-open-wizard data-i18n="nav.cta">ייעוץ ראשוני חינם</button>
 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="תפריט" data-i18n-aria="nav.menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div><div class="progress" id="progress"></div></header>
@@ -32,28 +32,34 @@
 <section class="hero on-ink"><div class="hero-bg" data-bg style="background-image:url(assets/images/office_glass.jpg)"></div>
 <div class="wrap hero-grid">
 <div>
-<h1 class="rv"><span data-i18n="h1a">שחדה אבן ברי</span><span class="sub" data-i18n="h1b">משרד עורכי דין ונוטריון</span></h1>
+<div class="hero-brand-row rv">
+<span class="hero-logo-box"><img src="assets/logo-crop.png" alt="Shahda Ibn Bari, Law Office &amp; Notary"></span>
+<h1><span data-i18n="h1a">שחדה אבן ברי</span><span class="sub" data-i18n="h1b">משרד עורכי דין ונוטריון</span></h1>
+</div>
 <p class="lead rv" data-i18n="hero.lead" style="--d:.1s">משרד מוביל בתחום הנזיקין, תאונות דרכים והמשפט האזרחי</p>
 <p class="slogan rv" data-i18n="hero.slogan" style="--d:.2s">הזכויות שלך - השפה שלך - הפיצוי המרבי שמגיע לך</p>
 <div class="hero-cta rv" style="--d:.3s"><button type="button" class="btn btn-wine" data-open-wizard data-i18n="hero.cta">פנו עכשיו לייעוץ ראשוני ע"י עו"ד</button>
 <a class="btn btn-line" href="https://wa.me/972506523222" data-i18n="hero.cta2">וואטסאפ 050-6523222</a></div>
 </div>
-<div class="duo">
-<figure data-par="-.05"><div class="ph rv-img"><img src="assets/team/shahda_portrait.jpg" alt="עו&quot;ד ונוטריון שחדה אבן ברי" width="800" height="1000"></div>
+<div class="hero-solo">
+<figure><div class="ph rv-img" id="shahdaRotator">
+<img class="active" src="assets/team/shahda_portrait.jpg" alt="עו&quot;ד ונוטריון שחדה אבן ברי" width="800" height="1000">
+<img src="assets/team/shahda.jpg" alt="עו&quot;ד ונוטריון שחדה אבן ברי" width="800" height="1000">
+<img src="assets/team/shahda_alt.jpg" alt="עו&quot;ד ונוטריון שחדה אבן ברי" width="800" height="1000">
+</div>
 <figcaption><b data-i18n="cap.shahda.n">עו"ד ונוטריון שחדה אבן ברי</b><span data-i18n="cap.shahda.r">מייסד המשרד, 1991</span></figcaption></figure>
-<figure data-par=".05"><div class="ph rv-img" style="--d:.15s"><img src="assets/team/omar_portrait.jpg" alt="עו&quot;ד עומר אבן ברי" width="800" height="1000"></div>
-<figcaption><b data-i18n="cap.omar.n">עו"ד עומר אבן ברי</b><span data-i18n="cap.omar.r">נזיקין וביטוח לאומי</span></figcaption></figure>
 </div></div></section>
 
 <section class="band"><div class="wrap">
 <div class="exp-head"><div><span class="eyebrow-line"></span><h2 class="h-xl rv" data-i18n="exp.title">תחומי עיסוק</h2></div>
 <a class="link-u" href="practice.html" data-i18n="exp.link">לכל תחומי העיסוק</a></div>
 <div class="exp-cols" data-stagger>
-<div class="exp-col rv"><h3 data-i18n="exp1.t">נזיקין ותאונות דרכים</h3><p class="muted" data-i18n="exp1.d">פיצוי על נזקי גוף: תאונות דרכים, פגיעות במרחב הציבורי ותאונות אישיות לתלמידים.</p></div>
-<div class="exp-col rv"><h3 data-i18n="exp2.t">ביטוח לאומי</h3><p class="muted" data-i18n="exp2.d">תביעות והופעה בוועדות רפואיות: פגיעה בעבודה, מחלת מקצוע, נכות כללית, סיעוד וילד נכה.</p></div>
-<div class="exp-col rv"><h3 data-i18n="exp3.t">משפט אזרחי ונוטריון</h3><p class="muted" data-i18n="exp3.d">דיני עבודה, חוזים, הוצאה לפועל, ייפוי כוח מתמשך, צוואות ושירותי נוטריון ואפוסטיל.</p></div>
+<div class="exp-col rv"><h3 data-i18n="exp1.t">נזיקין ותאונות דרכים</h3><p class="muted" data-i18n="exp1.d">ייצוג נפגעי תאונות דרכים, פגיעות במרחב הציבורי ותאונות אישיות לתלמידים מול חברות הביטוח ובבתי המשפט.</p><a class="link-u" href="practice.html#pa-car" data-i18n="exp.more">קרא עוד</a></div>
+<div class="exp-col rv"><h3 data-i18n="exp2.t">תאונות עבודה</h3><p class="muted" data-i18n="exp2.d">ליווי מלא מול המעסיק, הביטוח הלאומי, הוועדות הרפואיות וחברות הביטוח למקסום הפיצוי והזכויות.</p><a class="link-u" href="practice.html#pa-work" data-i18n="exp.more">קרא עוד</a></div>
+<div class="exp-col rv"><h3 data-i18n="exp3.t">ביטוח לאומי</h3><p class="muted" data-i18n="exp3.d">ייצוג משפטי ונוכחות פיזית בוועדות הרפואיות: נכות כללית, מחלות מקצוע, סיעוד, שירותים מיוחדים וילד נכה.</p><a class="link-u" href="practice.html#pa-bl" data-i18n="exp.more">קרא עוד</a></div>
+<div class="exp-col rv"><h3 data-i18n="exp4.t">פלילי</h3><p class="muted" data-i18n="exp4.d">ייעוץ דחוף לפני חקירה, דיוני מעצר ושחרור וניהול אסטרטגי של תיקים פליליים בכל הערכאות.</p><a class="link-u" href="practice.html#pa-criminal" data-i18n="exp.more">קרא עוד</a></div>
 </div>
-<div class="index"><h3 data-i18n="exp.all">כל הנושאים שהמשרד מטפל בהם</h3><ol id="homeIndex" data-stagger><li class="rv"><a href="practice.html#pa-bl" data-i18n="pa.bl.t">תביעה מול המוסד לביטוח לאומי</a></li><li class="rv"><a href="practice.html#pa-car" data-i18n="pa.car.t">נפגעי תאונות דרכים</a></li><li class="rv"><a href="practice.html#pa-public" data-i18n="pa.public.t">פגיעות במרחב הציבורי (רחוב, מדרכה, קניון וכו')</a></li><li class="rv"><a href="practice.html#pa-student" data-i18n="pa.student.t">תאונות אישיות תלמידים</a></li><li class="rv"><a href="practice.html#pa-hostile" data-i18n="pa.hostile.t">נפגעי פעולות איבה</a></li><li class="rv"><a href="practice.html#pa-labor" data-i18n="pa.labor.t">דיני עבודה וזכויות עובדים</a></li><li class="rv"><a href="practice.html#pa-contracts" data-i18n="pa.contracts.t">חוזים</a></li><li class="rv"><a href="practice.html#pa-disability" data-i18n="pa.disability.t">נכות כללית / שירותים מיוחדים / סיעוד</a></li><li class="rv"><a href="practice.html#pa-children" data-i18n="pa.children.t">תביעות ילדים וילד נכה</a></li><li class="rv"><a href="practice.html#pa-malpractice" data-i18n="pa.malpractice.t">רשלנות רפואית</a></li><li class="rv"><a href="practice.html#pa-poa" data-i18n="pa.poa.t">ייפוי כוח מתמשך וצוואות</a></li><li class="rv"><a href="practice.html#pa-traffic" data-i18n="pa.traffic.t">תעבורה</a></li><li class="rv"><a href="practice.html#pa-execution" data-i18n="pa.execution.t">הוצאה לפועל</a></li><li class="rv"><a href="practice.html#pa-notary" data-i18n="pa.notary.t">שירותי נוטריון ואפוסטיל</a></li></ol></div>
+<div class="exp-tab-wrap"><a class="btn btn-wine" href="practice.html" data-i18n="exp.link">לכל תחומי העיסוק</a></div>
 </div></section>
 
 <section class="firm">
@@ -68,24 +74,32 @@
 
 <section class="band band-cream-deep"><div class="wrap">
 <span class="eyebrow-line"></span><h2 class="h-lg rv" data-i18n="rooms.t">המשרד</h2>
-<p class="muted" style="margin-block-start:12px" data-i18n="rooms.s">משרדי הפירמה במגדל M-TOWER, באר שבע.</p>
+<p class="muted" style="margin-block-start:12px" data-i18n="rooms.s">משרדי הפירמה ברחוב רחה פריאר 9, קומה 10, מגדל M-TOWER, באר שבע.</p>
+<div class="rooms-map-grid">
 <div class="rooms">
 <figure><div class="ph rv-img"><img src="assets/images/office_reception.jpg" alt="" loading="lazy"></div><figcaption class="muted" data-i18n="rooms.c1">עמדת הקבלה</figcaption></figure>
 <figure><div class="ph rv-img" style="--d:.1s"><img src="assets/images/office_meeting.jpg" alt="" loading="lazy"></div><figcaption class="muted" data-i18n="rooms.c2">חדר עבודה</figcaption></figure>
 <figure><div class="ph rv-img" style="--d:.2s"><img src="assets/images/building_day.jpg" alt="" loading="lazy"></div><figcaption class="muted" data-i18n="rooms.c3">המגדל בבאר שבע</figcaption></figure>
+</div>
+<div class="map rv-img">
+<iframe title="מפה: מיקום המשרד במגדל M-TOWER, באר שבע" data-i18n-title="c.map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D7%A8%D7%97%D7%94%20%D7%A4%D7%A8%D7%99%D7%90%D7%A8%209%20%D7%91%D7%90%D7%A8%20%D7%A9%D7%91%D7%A2&amp;z=16&amp;output=embed"></iframe>
+<div class="map-actions"><a class="btn btn-wine" href="https://waze.com/ul?q=Recha%20Freier%209%20Beer%20Sheva&amp;navigate=yes" target="_blank" rel="noopener" data-i18n="c.waze">ניווט עם Waze</a>
+<a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Recha+Freier+9+Beer+Sheva" target="_blank" rel="noopener" data-i18n="c.maps">פתיחה ב-Google Maps</a></div>
+</div>
 </div></div></section>
 
 <section class="closing on-ink"><div class="hero-bg" data-bg style="background-image:url(assets/images/building_night.jpg)"></div><div class="wrap">
-<h2 class="h-xl rv" data-i18n="close.t">מול הביטוח הלאומי, חברת ביטוח או בית משפט, לא חייבים לעמוד לבד.</h2>
+<h2 class="h-xl rv" id="closingRotator" data-i18n="close.t">אסטרטגיה משפטית מדויקת, ניסיון מוכח ונחישות להשיג עבורכם את התוצאה הטובה ביותר.</h2>
 <button type="button" class="btn btn-wine rv" data-open-wizard data-i18n="close.cta">דברו עם עורך דין</button></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-top">
 <div><span class="logo-box"><img src="assets/logo-crop.png" alt="Shahda Ibn Bari, Law Office &amp; Notary"></span></div>
-<div><h3 data-i18n="foot.pages">דפי האתר</h3><ul><li><a href="index.html" data-i18n="nav.home">דף הבית</a></li><li><a href="about.html" data-i18n="nav.about">אודות המשרד</a></li><li><a href="team.html" data-i18n="nav.team">הצוות המקצועי</a></li><li><a href="practice.html" data-i18n="nav.practice">תחומי עיסוק</a></li><li><a href="articles.html" data-i18n="nav.articles">מאמרים ופרסומים</a></li><li><a href="contact.html" data-i18n="nav.contact">יצירת קשר</a></li><li><a href="accessibility.html" data-i18n="nav.a11y">נגישות</a></li></ul></div>
-<div><h3 data-i18n="foot.contact">יצירת קשר</h3><ul>
+<div><h3 data-i18n="foot.pages">דפי האתר</h3><ul><li><a href="index.html" data-i18n="nav.home">דף הבית</a></li><li><a href="about.html" data-i18n="nav.about">אודות המשרד</a></li><li><a href="team.html" data-i18n="nav.team">הצוות המקצועי</a></li><li><a href="practice.html" data-i18n="nav.practice">תחומי עיסוק</a></li><li><a href="articles.html" data-i18n="nav.articles">ההצלחות שלנו</a></li><li><a href="contact.html" data-i18n="nav.contact">יצירת קשר</a></li><li><a href="accessibility.html" data-i18n="nav.a11y">נגישות</a></li></ul></div>
+<div><h3 data-i18n="foot.contact">יצירת קשר</h3><ul class="foot-contact-list">
 <li><a href="tel:0506523222">050-6523222</a></li><li><a href="tel:086274994">08-6274994</a></li><li><a href="tel:086239440">08-6239440</a></li>
-<li><a href="mailto:Ibnbarioffice@gmail.com">Ibnbarioffice@gmail.com</a></li><li data-i18n="foot.addr">מגדל M-TOWER, באר שבע</li></ul></div>
+<li><a href="tel:0528347080"><span data-i18n="c.urgent.short">למקרים דחופים בלבד</span>: 052-8347080</a></li>
+<li><a href="mailto:Ibnbarioffice@gmail.com">Ibnbarioffice@gmail.com</a></li><li data-i18n="foot.addr">רחוב רחה פריאר 9, קומה 10, מגדל M-TOWER, באר שבע</li></ul></div>
 </div>
 <small data-i18n="foot.disc">התכנים באתר נועדו למידע כללי בלבד ואינם מהווים ייעוץ משפטי. פנייה דרך האתר אינה יוצרת יחסי עורך דין ולקוח.</small>
 <small data-i18n="foot.rights">© 2026 שחדה אבן ברי, משרד עורכי דין ונוטריון</small>

@@ -98,6 +98,7 @@
     }
 
     updateWizardPicked();
+    if (window.updateClosingRotator) window.updateClosingRotator();
   }
 
   function initLang() {
@@ -627,12 +628,147 @@
   }
 
   /* ------------------------------------------------------------------
+   * 7. Hero Shahda Photo Rotator, Closing Taglines Rotator, Practice Modal
+   * ------------------------------------------------------------------ */
+  function initHeroRotator() {
+    var box = document.getElementById('shahdaRotator');
+    if (!box) return;
+    var imgs = box.querySelectorAll('img');
+    if (imgs.length < 2) return;
+    var idx = 0;
+    setInterval(function () {
+      if (document.documentElement.classList.contains('a11y-motion')) return;
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 4200);
+  }
+
+  function initClosingRotator() {
+    var el = document.getElementById('closingRotator');
+    if (!el) return;
+    var idx = 0;
+
+    function getList() {
+      var d = dict(currentLang);
+      return Array.isArray(d['close.list']) ? d['close.list'] : [t('close.t')];
+    }
+
+    window.updateClosingRotator = function () {
+      var list = getList();
+      el.textContent = list[idx % list.length];
+    };
+
+    window.updateClosingRotator();
+
+    setInterval(function () {
+      if (document.documentElement.classList.contains('a11y-motion')) return;
+      var list = getList();
+      if (list.length < 2) return;
+      el.classList.add('fading');
+      setTimeout(function () {
+        idx = (idx + 1) % list.length;
+        el.textContent = list[idx];
+        el.classList.remove('fading');
+      }, 480);
+    }, 5200);
+  }
+
+  function initPracticeModal() {
+    var modal = document.getElementById('paModal');
+    var titleEl = document.getElementById('paModalTitle');
+    var bodyEl = document.getElementById('paModalBody');
+    var closeBtn = document.getElementById('paModalClose');
+    if (!modal || !titleEl || !bodyEl) return;
+    var lastFocus = null;
+
+    function close() {
+      modal.classList.remove('open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function open(key) {
+      var all = window.PA_ARTICLES || {};
+      var langMap = all[currentLang] || all.he || {};
+      var art = langMap[key] || (all.he && all.he[key]);
+      if (!art) return;
+
+      lastFocus = document.activeElement;
+      titleEl.textContent = art.title || '';
+      bodyEl.innerHTML = '';
+
+      if (Array.isArray(art.sections)) {
+        for (var i = 0; i < art.sections.length; i++) {
+          var sec = art.sections[i];
+          if (sec.h) {
+            var h = document.createElement('h4');
+            h.textContent = sec.h;
+            bodyEl.appendChild(h);
+          }
+          if (Array.isArray(sec.p)) {
+            for (var j = 0; j < sec.p.length; j++) {
+              var p = document.createElement('p');
+              p.textContent = sec.p[j];
+              bodyEl.appendChild(p);
+            }
+          }
+          if (Array.isArray(sec.ul) && sec.ul.length) {
+            var ul = document.createElement('ul');
+            for (var k = 0; k < sec.ul.length; k++) {
+              var li = document.createElement('li');
+              li.textContent = sec.ul[k];
+              ul.appendChild(li);
+            }
+            bodyEl.appendChild(ul);
+          }
+        }
+      }
+
+      var ctaWrap = document.createElement('div');
+      ctaWrap.className = 'pa-article-cta';
+      var wizBtn = document.createElement('button');
+      wizBtn.type = 'button';
+      wizBtn.className = 'btn btn-wine';
+      wizBtn.textContent = t('hero.cta');
+      wizBtn.addEventListener('click', function () {
+        close();
+        var wizTrigger = document.querySelector('[data-open-wizard]');
+        if (wizTrigger) wizTrigger.click();
+      });
+      ctaWrap.appendChild(wizBtn);
+      bodyEl.appendChild(ctaWrap);
+
+      modal.classList.add('open');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-read-pa]');
+      if (btn) {
+        e.preventDefault();
+        open(btn.getAttribute('data-read-pa'));
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+  }
+
+  /* ------------------------------------------------------------------
    * Boot
    * ------------------------------------------------------------------ */
   function boot() {
     initLang();
     initNav();
     initScrollEffects();
+    initHeroRotator();
+    initClosingRotator();
+    initPracticeModal();
     initWizard();
     initBottomBar();
     initA11y();
